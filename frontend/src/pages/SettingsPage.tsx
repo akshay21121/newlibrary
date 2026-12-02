@@ -383,8 +383,8 @@ export const SettingsPage: React.FC = () => {
 
       {/* Floating Alerts */}
       {successMessage && (
-        <div className="p-3.5 bg-[#EEF5FA] border border-[#B0CFE7] rounded-xl text-xs text-[#07365B] font-bold flex items-center space-x-2 shadow-sm animate-in fade-in">
-          <CheckCircle2 className="w-4 h-4 text-[#F58220] shrink-0" />
+        <div className="p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs text-slate-900 font-bold flex items-center space-x-2 shadow-sm animate-in fade-in">
+          <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
           <span>{successMessage}</span>
         </div>
       )}
@@ -412,7 +412,7 @@ export const SettingsPage: React.FC = () => {
               onClick={() => setActiveTab(tab.key as any)}
               className={`pb-3 px-3.5 border-b-2 flex items-center space-x-1.5 transition whitespace-nowrap cursor-pointer ${
                 activeTab === tab.key
-                  ? 'border-[#F58220] text-[#07365B] font-extrabold bg-[#FFF6ED] rounded-t-lg'
+                  ? 'border-blue-600 text-blue-700 font-bold bg-blue-50/70 rounded-t-lg'
                   : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
               }`}
             >
@@ -446,9 +446,9 @@ export const SettingsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleCopy(formData.name || '', 'lib_name')}
-                      className="text-[10px] text-slate-500 hover:text-[#F58220] font-bold flex items-center space-x-0.5 cursor-pointer"
+                      className="text-[10px] text-slate-500 hover:text-blue-600 font-bold flex items-center space-x-0.5 cursor-pointer"
                     >
-                      {copiedKey === 'lib_name' ? <Check className="w-3 h-3 text-[#F58220]" /> : <Copy className="w-3 h-3" />}
+                      {copiedKey === 'lib_name' ? <Check className="w-3 h-3 text-blue-600" /> : <Copy className="w-3 h-3" />}
                       <span>{copiedKey === 'lib_name' ? 'Copied' : 'Copy'}</span>
                     </button>
                   </div>
@@ -457,7 +457,7 @@ export const SettingsPage: React.FC = () => {
                     required
                     value={formData.name || ''}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                     placeholder="e.g. MASTER DESK"
                   />
                 </div>
@@ -468,7 +468,7 @@ export const SettingsPage: React.FC = () => {
                     type="text"
                     value={formData.tagline || ''}
                     onChange={(e) => setFormData({ ...formData, tagline: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                     placeholder="e.g. Your Silent Haven for Focused Learning"
                   />
                 </div>
@@ -479,9 +479,9 @@ export const SettingsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleCopy(formData.phone || '', 'lib_phone')}
-                      className="text-[10px] text-slate-500 hover:text-[#F58220] font-bold flex items-center space-x-0.5 cursor-pointer"
+                      className="text-[10px] text-slate-500 hover:text-blue-600 font-bold flex items-center space-x-0.5 cursor-pointer"
                     >
-                      {copiedKey === 'lib_phone' ? <Check className="w-3 h-3 text-[#F58220]" /> : <Copy className="w-3 h-3" />}
+                      {copiedKey === 'lib_phone' ? <Check className="w-3 h-3 text-blue-600" /> : <Copy className="w-3 h-3" />}
                       <span>{copiedKey === 'lib_phone' ? 'Copied' : 'Copy'}</span>
                     </button>
                   </div>
@@ -489,7 +489,7 @@ export const SettingsPage: React.FC = () => {
                     type="text"
                     value={formData.phone || ''}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                     placeholder="+91 98765 43210"
                   />
                 </div>
@@ -500,9 +500,9 @@ export const SettingsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleCopy(formData.email || '', 'lib_email')}
-                      className="text-[10px] text-slate-500 hover:text-[#F58220] font-bold flex items-center space-x-0.5 cursor-pointer"
+                      className="text-[10px] text-slate-500 hover:text-blue-600 font-bold flex items-center space-x-0.5 cursor-pointer"
                     >
-                      {copiedKey === 'lib_email' ? <Check className="w-3 h-3 text-[#F58220]" /> : <Copy className="w-3 h-3" />}
+                      {copiedKey === 'lib_email' ? <Check className="w-3 h-3 text-blue-600" /> : <Copy className="w-3 h-3" />}
                       <span>{copiedKey === 'lib_email' ? 'Copied' : 'Copy'}</span>
                     </button>
                   </div>
@@ -510,7 +510,7 @@ export const SettingsPage: React.FC = () => {
                     type="email"
                     value={formData.email || ''}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                     placeholder="admin@masterdesk.edu"
                   />
                 </div>
@@ -529,9 +529,9 @@ export const SettingsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleCopy(formData.address || '', 'lib_address')}
-                      className="text-[10px] text-slate-500 hover:text-[#F58220] font-bold flex items-center space-x-0.5 cursor-pointer"
+                      className="text-[10px] text-slate-500 hover:text-blue-600 font-bold flex items-center space-x-0.5 cursor-pointer"
                     >
-                      {copiedKey === 'lib_address' ? <Check className="w-3 h-3 text-[#F58220]" /> : <Copy className="w-3 h-3" />}
+                      {copiedKey === 'lib_address' ? <Check className="w-3 h-3 text-blue-600" /> : <Copy className="w-3 h-3" />}
                       <span>{copiedKey === 'lib_address' ? 'Copied' : 'Copy'}</span>
                     </button>
                   </div>
@@ -539,7 +539,7 @@ export const SettingsPage: React.FC = () => {
                     type="text"
                     value={formData.address || ''}
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                     placeholder="Plot 42, Knowledge Park, Central Avenue"
                   />
                 </div>
@@ -550,9 +550,9 @@ export const SettingsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleCopy(formData.gstin || '', 'lib_gstin')}
-                      className="text-[10px] text-slate-500 hover:text-[#F58220] font-bold flex items-center space-x-0.5 cursor-pointer"
+                      className="text-[10px] text-slate-500 hover:text-blue-600 font-bold flex items-center space-x-0.5 cursor-pointer"
                     >
-                      {copiedKey === 'lib_gstin' ? <Check className="w-3 h-3 text-[#F58220]" /> : <Copy className="w-3 h-3" />}
+                      {copiedKey === 'lib_gstin' ? <Check className="w-3 h-3 text-blue-600" /> : <Copy className="w-3 h-3" />}
                       <span>{copiedKey === 'lib_gstin' ? 'Copied' : 'Copy'}</span>
                     </button>
                   </div>
@@ -560,7 +560,7 @@ export const SettingsPage: React.FC = () => {
                     type="text"
                     value={formData.gstin || ''}
                     onChange={(e) => setFormData({ ...formData, gstin: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition font-mono"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition font-mono"
                     placeholder="07AAAAA0000A1Z5"
                   />
                 </div>
@@ -579,7 +579,7 @@ export const SettingsPage: React.FC = () => {
                     type="time"
                     value={formData.openingTime || '06:00'}
                     onChange={(e) => setFormData({ ...formData, openingTime: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition font-mono"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition font-mono"
                   />
                 </div>
                 <div>
@@ -588,7 +588,7 @@ export const SettingsPage: React.FC = () => {
                     type="time"
                     value={formData.closingTime || '23:30'}
                     onChange={(e) => setFormData({ ...formData, closingTime: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition font-mono"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition font-mono"
                   />
                 </div>
               </div>
@@ -605,9 +605,9 @@ export const SettingsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleCopy(formData.receiptHeader || '', 'receipt_header')}
-                    className="text-[10px] text-slate-500 hover:text-[#F58220] font-bold flex items-center space-x-0.5 cursor-pointer"
+                    className="text-[10px] text-slate-500 hover:text-blue-600 font-bold flex items-center space-x-0.5 cursor-pointer"
                   >
-                    {copiedKey === 'receipt_header' ? <Check className="w-3 h-3 text-[#F58220]" /> : <Copy className="w-3 h-3" />}
+                    {copiedKey === 'receipt_header' ? <Check className="w-3 h-3 text-blue-600" /> : <Copy className="w-3 h-3" />}
                     <span>{copiedKey === 'receipt_header' ? 'Copied' : 'Copy Header'}</span>
                   </button>
                 </div>
@@ -615,7 +615,7 @@ export const SettingsPage: React.FC = () => {
                   rows={2}
                   value={formData.receiptHeader || ''}
                   onChange={(e) => setFormData({ ...formData, receiptHeader: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-900 font-mono font-medium text-xs placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-900 font-mono font-medium text-xs placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                   placeholder="MASTER DESK&#10;Official Fee Receipt"
                 />
               </div>
@@ -626,9 +626,9 @@ export const SettingsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleCopy(formData.receiptFooter || '', 'receipt_footer')}
-                    className="text-[10px] text-slate-500 hover:text-[#F58220] font-bold flex items-center space-x-0.5 cursor-pointer"
+                    className="text-[10px] text-slate-500 hover:text-blue-600 font-bold flex items-center space-x-0.5 cursor-pointer"
                   >
-                    {copiedKey === 'receipt_footer' ? <Check className="w-3 h-3 text-[#F58220]" /> : <Copy className="w-3 h-3" />}
+                    {copiedKey === 'receipt_footer' ? <Check className="w-3 h-3 text-blue-600" /> : <Copy className="w-3 h-3" />}
                     <span>{copiedKey === 'receipt_footer' ? 'Copied' : 'Copy Footer'}</span>
                   </button>
                 </div>
@@ -636,7 +636,7 @@ export const SettingsPage: React.FC = () => {
                   rows={2}
                   value={formData.receiptFooter || ''}
                   onChange={(e) => setFormData({ ...formData, receiptFooter: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-900 font-mono font-medium text-xs placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-900 font-mono font-medium text-xs placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                   placeholder="Thank you for choosing MASTER DESK. Fees once paid are non-refundable."
                 />
               </div>
@@ -646,7 +646,7 @@ export const SettingsPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2.5 rounded-xl bg-[#F58220] hover:bg-[#FF9B38] text-white font-bold text-xs shadow-sm shadow-[#F58220]/25 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50 transition"
+                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm shadow-blue-600/20 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50 transition"
               >
                 <Save className="w-4 h-4" />
                 <span>{saving ? 'Saving...' : 'Save Profile & Receipt Settings'}</span>
@@ -674,11 +674,11 @@ export const SettingsPage: React.FC = () => {
                   <img
                     src={getImageUrl(adminForm.avatarUrl)}
                     alt={adminForm.name}
-                    className="w-14 h-14 rounded-full object-cover border-2 border-[#F58220] shadow-md"
+                    className="w-14 h-14 rounded-full object-cover border-2 border-blue-500 shadow-md"
                     onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                   />
                 ) : (
-                  <div className="w-14 h-14 rounded-full bg-slate-800 text-[#FF9B38] font-black text-xl flex items-center justify-center border-2 border-slate-700 shadow-md">
+                  <div className="w-14 h-14 rounded-full bg-slate-800 text-blue-400 font-black text-xl flex items-center justify-center border-2 border-slate-700 shadow-md">
                     {adminForm.name?.charAt(0) || 'A'}
                   </div>
                 )}
@@ -686,7 +686,7 @@ export const SettingsPage: React.FC = () => {
                   type="button"
                   onClick={() => avatarInputRef.current?.click()}
                   title="Upload profile photo"
-                  className="absolute bottom-0 right-0 p-1.5 bg-[#F58220] hover:bg-[#FF9B38] text-white rounded-full shadow-md transition cursor-pointer"
+                  className="absolute bottom-0 right-0 p-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-md transition cursor-pointer"
                 >
                   <Camera className="w-3.5 h-3.5" />
                 </button>
@@ -695,7 +695,7 @@ export const SettingsPage: React.FC = () => {
               <div>
                 <h3 className="font-extrabold text-slate-900 text-sm">{adminForm.name || 'Administrator'}</h3>
                 <p className="text-xs text-slate-600 font-medium">{adminForm.email}</p>
-                <span className="inline-block px-2 py-0.5 bg-[#EEF5FA] text-[#07365B] font-bold text-[10px] rounded-full mt-1">
+                <span className="inline-block px-2 py-0.5 bg-blue-50 text-slate-900 font-bold text-[10px] rounded-full mt-1">
                   Single-Admin Account
                 </span>
               </div>
@@ -734,7 +734,7 @@ export const SettingsPage: React.FC = () => {
           {/* Section 1: Admin Profile Details */}
           <form onSubmit={handleAdminProfileSubmit} className="space-y-4 text-xs pt-2">
             <h3 className="font-extrabold text-sm text-slate-900 pb-1 border-b border-slate-100 flex items-center space-x-1.5">
-              <User className="w-4 h-4 text-[#F58220]" />
+              <User className="w-4 h-4 text-blue-600" />
               <span>Personal Information</span>
             </h3>
 
@@ -746,7 +746,7 @@ export const SettingsPage: React.FC = () => {
                   required
                   value={adminForm.name}
                   onChange={(e) => setAdminForm({ ...adminForm, name: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                   placeholder="e.g. Administrator"
                 />
                 <p className="text-[10px] text-slate-500 mt-1">Appears in sidebar footer and audit logs</p>
@@ -759,7 +759,7 @@ export const SettingsPage: React.FC = () => {
                   required
                   value={adminForm.email}
                   onChange={(e) => setAdminForm({ ...adminForm, email: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                   placeholder="admin@masterdesk.edu"
                 />
                 <p className="text-[10px] text-slate-500 mt-1">Used for login authentication</p>
@@ -771,7 +771,7 @@ export const SettingsPage: React.FC = () => {
                   type="tel"
                   value={adminForm.phone}
                   onChange={(e) => setAdminForm({ ...adminForm, phone: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                   placeholder="+91 98765 43210"
                 />
               </div>
@@ -781,7 +781,7 @@ export const SettingsPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2.5 rounded-xl bg-[#F58220] hover:bg-[#FF9B38] text-white font-bold text-xs shadow-sm shadow-[#F58220]/25 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50 transition"
+                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm shadow-blue-600/20 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50 transition"
               >
                 <Save className="w-4 h-4" />
                 <span>{saving ? 'Updating...' : 'Save Profile Changes'}</span>
@@ -812,7 +812,7 @@ export const SettingsPage: React.FC = () => {
                     onChange={(e) =>
                       setPasswordForm({ ...passwordForm, currentPassword: e.target.value })
                     }
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-3 pr-9 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition font-mono"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-3 pr-9 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition font-mono"
                     placeholder="••••••••"
                   />
                   <button
@@ -835,7 +835,7 @@ export const SettingsPage: React.FC = () => {
                     onChange={(e) =>
                       setPasswordForm({ ...passwordForm, newPassword: e.target.value })
                     }
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-3 pr-9 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition font-mono"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-3 pr-9 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition font-mono"
                     placeholder="••••••••"
                   />
                   <button
@@ -857,7 +857,7 @@ export const SettingsPage: React.FC = () => {
                   onChange={(e) =>
                     setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })
                   }
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition font-mono"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition font-mono"
                   placeholder="••••••••"
                 />
               </div>
@@ -897,12 +897,12 @@ export const SettingsPage: React.FC = () => {
                 onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
               />
             ) : (
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#07365B] to-[#0B4F7A] flex items-center justify-center shadow-md shadow-[#07365B]/30 shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-md shadow-slate-900/20 shrink-0">
                 <Sparkles className="w-6 h-6 text-white" />
               </div>
             )}
             <div className="truncate">
-              <span className="text-[10px] text-[#FF9B38] font-bold uppercase tracking-wider block">
+              <span className="text-[10px] text-blue-400 font-bold uppercase tracking-wider block">
                 Sidebar & Portal Header Live Preview
               </span>
               <h3 className="font-extrabold text-base text-white tracking-tight truncate">
@@ -926,7 +926,7 @@ export const SettingsPage: React.FC = () => {
                     onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                   />
                 ) : (
-                  <Sparkles className="w-7 h-7 text-[#F58220]" />
+                  <Sparkles className="w-7 h-7 text-blue-600" />
                 )}
               </div>
               <div>
@@ -977,7 +977,7 @@ export const SettingsPage: React.FC = () => {
                   required
                   value={brandingForm.name}
                   onChange={(e) => setBrandingForm({ ...brandingForm, name: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                   placeholder="e.g. MASTER DESK"
                 />
                 <p className="text-[10px] text-slate-500 mt-1">Used on invoices and formal documentation</p>
@@ -992,7 +992,7 @@ export const SettingsPage: React.FC = () => {
                   onChange={(e) =>
                     setBrandingForm({ ...brandingForm, projectDisplayName: e.target.value })
                   }
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                   placeholder="e.g. MASTER DESK"
                 />
                 <p className="text-[10px] text-slate-500 mt-1">Appears in sidebar header and page titles</p>
@@ -1004,7 +1004,7 @@ export const SettingsPage: React.FC = () => {
                   type="text"
                   value={brandingForm.tagline}
                   onChange={(e) => setBrandingForm({ ...brandingForm, tagline: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                   placeholder="e.g. Your Silent Haven for Focused Learning"
                 />
               </div>
@@ -1015,7 +1015,7 @@ export const SettingsPage: React.FC = () => {
                   type="tel"
                   value={brandingForm.phone}
                   onChange={(e) => setBrandingForm({ ...brandingForm, phone: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                   placeholder="+91 98765 43210"
                 />
               </div>
@@ -1026,7 +1026,7 @@ export const SettingsPage: React.FC = () => {
                   type="email"
                   value={brandingForm.email}
                   onChange={(e) => setBrandingForm({ ...brandingForm, email: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                   placeholder="contact@masterdesk.edu"
                 />
               </div>
@@ -1037,7 +1037,7 @@ export const SettingsPage: React.FC = () => {
                   type="text"
                   value={brandingForm.address}
                   onChange={(e) => setBrandingForm({ ...brandingForm, address: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 select-text transition"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 select-text transition"
                   placeholder="Plot 42, Knowledge Park, Central Avenue"
                 />
               </div>
@@ -1047,7 +1047,7 @@ export const SettingsPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2.5 rounded-xl bg-[#F58220] hover:bg-[#FF9B38] text-white font-bold text-xs shadow-sm shadow-[#F58220]/25 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50 transition"
+                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm shadow-blue-600/20 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50 transition"
               >
                 <Save className="w-4 h-4" />
                 <span>{saving ? 'Saving...' : 'Save Branding & Identity'}</span>
@@ -1060,7 +1060,7 @@ export const SettingsPage: React.FC = () => {
       {/* TAB 4: 3 SHIFTS CONFIGURATION */}
       {activeTab === 'SHIFTS' && (
         <div className="space-y-4 max-w-4xl">
-          <div className="p-4 bg-[#EEF5FA] border border-[#D8E7F3] rounded-2xl text-xs text-[#07365B] font-medium">
+          <div className="p-4 bg-blue-50 border border-slate-200 rounded-2xl text-xs text-slate-900 font-medium">
             <strong>Three Independent Shifts Architecture:</strong> Each seat independently tracks
             Morning, Afternoon, and Evening reservations. Update timings or shift labels below.
           </div>
@@ -1074,7 +1074,7 @@ export const SettingsPage: React.FC = () => {
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-bold text-slate-400">{sh.code}</span>
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#F58220]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
                   </div>
 
                   {editingShiftId === sh.id ? (
@@ -1087,7 +1087,7 @@ export const SettingsPage: React.FC = () => {
                           onChange={(e) =>
                             setShiftEditForm({ ...shiftEditForm, name: e.target.value })
                           }
-                          className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-semibold focus:bg-white focus:border-[#F58220] focus:outline-none select-text transition"
+                          className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-semibold focus:bg-white focus:border-blue-600 focus:outline-none select-text transition"
                         />
                       </div>
                       <div className="grid grid-cols-2 gap-2">
@@ -1099,7 +1099,7 @@ export const SettingsPage: React.FC = () => {
                             onChange={(e) =>
                               setShiftEditForm({ ...shiftEditForm, startTime: e.target.value })
                             }
-                            className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-semibold font-mono focus:bg-white focus:border-[#F58220] focus:outline-none select-text transition"
+                            className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-semibold font-mono focus:bg-white focus:border-blue-600 focus:outline-none select-text transition"
                           />
                         </div>
                         <div>
@@ -1110,7 +1110,7 @@ export const SettingsPage: React.FC = () => {
                             onChange={(e) =>
                               setShiftEditForm({ ...shiftEditForm, endTime: e.target.value })
                             }
-                            className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-semibold font-mono focus:bg-white focus:border-[#F58220] focus:outline-none select-text transition"
+                            className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-semibold font-mono focus:bg-white focus:border-blue-600 focus:outline-none select-text transition"
                           />
                         </div>
                       </div>
@@ -1118,7 +1118,7 @@ export const SettingsPage: React.FC = () => {
                   ) : (
                     <div className="mt-3">
                       <h3 className="font-black text-slate-900 text-base">{sh.name}</h3>
-                      <p className="font-mono text-xs text-[#0B4F7A] font-bold mt-1">
+                      <p className="font-mono text-xs text-blue-700 font-bold mt-1">
                         {sh.startTime} – {sh.endTime}
                       </p>
                     </div>
@@ -1136,7 +1136,7 @@ export const SettingsPage: React.FC = () => {
                       </button>
                       <button
                         onClick={() => handleShiftUpdate(sh.id)}
-                        className="px-3.5 py-1 bg-[#F58220] hover:bg-[#FF9B38] text-white rounded-lg text-xs font-bold shadow-xs cursor-pointer"
+                        className="px-3.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold shadow-xs cursor-pointer"
                       >
                         Save
                       </button>
@@ -1171,7 +1171,7 @@ export const SettingsPage: React.FC = () => {
             </div>
             <button
               onClick={handleCreateBackup}
-              className="px-4 py-2 rounded-xl bg-[#F58220] hover:bg-[#FF9B38] text-white font-bold text-xs flex items-center space-x-1.5 shadow-sm cursor-pointer transition"
+              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center space-x-1.5 shadow-sm cursor-pointer transition"
             >
               <Database className="w-4 h-4" />
               <span>Create New Backup</span>
@@ -1226,7 +1226,7 @@ export const SettingsPage: React.FC = () => {
               {auditLogs.map((log) => (
                 <tr key={log.id} className="hover:bg-slate-50/80 transition">
                   <td className="py-3 px-4 font-bold text-slate-900">{log.entityType}</td>
-                  <td className="py-3 px-4 font-mono font-semibold text-[#07365B]">{log.action}</td>
+                  <td className="py-3 px-4 font-mono font-semibold text-slate-900">{log.action}</td>
                   <td className="py-3 px-4 text-slate-600 font-mono text-[11px]">
                     {log.ipAddress || '127.0.0.1'}
                   </td>

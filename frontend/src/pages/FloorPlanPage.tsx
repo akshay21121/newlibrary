@@ -1009,7 +1009,7 @@ export const FloorPlanPage: React.FC = () => {
               }}
               className={`px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition ${
                 builderMode === 'LIVE_SHIFTS'
-                  ? 'bg-white text-[#0B4F7A] shadow-xs'
+                  ? 'bg-white text-blue-700 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -1143,7 +1143,7 @@ export const FloorPlanPage: React.FC = () => {
                     </button>
                     <button
                       onClick={() => handleAddElement('DOOR')}
-                      className="w-full text-left px-3.5 py-2 hover:bg-[#EEF5FA] hover:text-[#07365B] font-medium transition flex items-center justify-between"
+                      className="w-full text-left px-3.5 py-2 hover:bg-blue-50 hover:text-blue-700 font-medium transition flex items-center justify-between"
                     >
                       <span>Entry / Exit Door</span>
                       <span className="text-[10px] text-slate-400">Door</span>
@@ -1184,7 +1184,7 @@ export const FloorPlanPage: React.FC = () => {
                 disabled={saving}
                 className={`px-4 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1.5 shadow-sm transition ${
                   hasUnsavedChanges
-                    ? 'bg-[#F58220] hover:bg-[#FF9B38] text-white animate-pulse'
+                    ? 'bg-blue-600 hover:bg-blue-700 text-white animate-pulse'
                     : 'bg-slate-800 text-white hover:bg-slate-700'
                 }`}
               >
@@ -1210,12 +1210,12 @@ export const FloorPlanPage: React.FC = () => {
           </div>
 
           <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[#EEF5FA] text-[#F58220] flex items-center justify-center font-black">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-black">
               <Check className="w-5 h-5" />
             </div>
             <div>
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Fully Available</p>
-              <p className="text-xl font-black text-[#F58220]">{stats.fullyAvailableSeats}</p>
+              <p className="text-xl font-black text-blue-600">{stats.fullyAvailableSeats}</p>
             </div>
           </div>
 
@@ -1280,8 +1280,8 @@ export const FloorPlanPage: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-4 p-3 bg-slate-900 text-white rounded-2xl text-xs shadow-md">
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-bold text-slate-300">Status:</span>
-          <div className="flex items-center space-x-1.5 font-semibold text-[#FF9B38]">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#F58220]" />
+          <div className="flex items-center space-x-1.5 font-semibold text-blue-400">
+            <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
             <span>Green = Booked</span>
           </div>
           <div className="flex items-center space-x-1.5 font-semibold text-rose-400">
@@ -1316,7 +1316,7 @@ export const FloorPlanPage: React.FC = () => {
             <button
               onClick={handleFitToScreen}
               title="Fit Full Room to Screen"
-              className="px-2 py-0.5 rounded text-[11px] font-bold text-[#FF9B38] hover:text-white bg-slate-700/70 border border-slate-600 flex items-center space-x-1 transition ml-1"
+              className="px-2 py-0.5 rounded text-[11px] font-bold text-blue-400 hover:text-white bg-slate-700/70 border border-slate-600 flex items-center space-x-1 transition ml-1"
             >
               <Maximize2 className="w-3 h-3" />
               <span>Fit Screen</span>
@@ -1335,7 +1335,7 @@ export const FloorPlanPage: React.FC = () => {
             onClick={() => setShowGrid(!showGrid)}
             className={`p-1.5 rounded-xl border flex items-center space-x-1 transition ${
               showGrid
-                ? 'bg-slate-800 text-[#FF9B38] border-slate-700'
+                ? 'bg-slate-800 text-blue-400 border-slate-700'
                 : 'text-slate-500 border-transparent hover:text-slate-300'
             }`}
             title="Toggle Canvas Grid"
@@ -1538,7 +1538,7 @@ export const FloorPlanPage: React.FC = () => {
                               }}
                               className={`rounded flex items-center justify-between px-1 font-bold tracking-tight transition cursor-pointer ${
                                 shift.isBooked
-                                  ? 'bg-[#F58220] text-white hover:bg-[#07365B]'
+                                  ? 'bg-blue-600 text-white hover:bg-slate-900'
                                   : 'bg-rose-500 text-white hover:bg-rose-600'
                               }`}
                             >
@@ -2053,7 +2053,7 @@ export const FloorPlanPage: React.FC = () => {
                 placeholder="Search by seat number..."
                 value={searchFilter}
                 onChange={(e) => setSearchFilter(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#F58220]"
+                className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-blue-600"
               />
             </div>
             <div className="flex items-center space-x-2">
@@ -2090,7 +2090,7 @@ export const FloorPlanPage: React.FC = () => {
                       seat.summaryStatus === 'AVAILABLE'
                         ? 'bg-rose-50 text-rose-700'
                         : seat.summaryStatus === 'FULLY_BOOKED'
-                        ? 'bg-[#EEF5FA] text-[#0B4F7A]'
+                        ? 'bg-blue-50 text-blue-700'
                         : 'bg-amber-50 text-amber-700'
                     }`}
                   >
@@ -2151,7 +2151,7 @@ export const FloorPlanPage: React.FC = () => {
                     {/* Morning */}
                     <td className="py-3 px-4">
                       {morning?.isBooked ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#EEF5FA] text-[#07365B] font-semibold text-[11px]">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-blue-50 text-slate-900 font-semibold text-[11px]">
                           {morning.booking?.studentName}
                         </span>
                       ) : (
@@ -2167,7 +2167,7 @@ export const FloorPlanPage: React.FC = () => {
                     {/* Afternoon */}
                     <td className="py-3 px-4">
                       {afternoon?.isBooked ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#EEF5FA] text-[#07365B] font-semibold text-[11px]">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-blue-50 text-slate-900 font-semibold text-[11px]">
                           {afternoon.booking?.studentName}
                         </span>
                       ) : (
@@ -2183,7 +2183,7 @@ export const FloorPlanPage: React.FC = () => {
                     {/* Evening */}
                     <td className="py-3 px-4">
                       {evening?.isBooked ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#EEF5FA] text-[#07365B] font-semibold text-[11px]">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-blue-50 text-slate-900 font-semibold text-[11px]">
                           {evening.booking?.studentName}
                         </span>
                       ) : (
@@ -2391,7 +2391,7 @@ export const FloorPlanPage: React.FC = () => {
                     placeholder="Type name, phone, or admission number..."
                     value={studentSearch}
                     onChange={(e) => handleStudentSearch(e.target.value)}
-                    className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#F58220]"
+                    className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600"
                   />
                 </div>
 
@@ -2495,7 +2495,7 @@ export const FloorPlanPage: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl font-semibold bg-[#F58220] hover:bg-[#FF9B38] text-white shadow-sm"
+                  className="px-4 py-2 rounded-xl font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm"
                 >
                   Confirm & Reserve Seat
                 </button>

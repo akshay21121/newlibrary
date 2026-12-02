@@ -40,6 +40,7 @@ async function main() {
     console.log(`📁 Database URL: ${dbUrl}`);
 
     const emailArg = parseArg('--email');
+    const newEmailArg = parseArg('--new-email');
     const passwordArg = parseArg('--password');
 
     const admins = await prisma.admin.findMany({
@@ -62,51 +63,83 @@ async function main() {
       process.exit(1);
     }
 
-    console.log(`🔐 Recovering password for existing administrator: ${admin.name} (${admin.email})`);
+    console.log(`🔐 Existing administrator: ${admin.name} (${admin.email})`);
 
-    const newPassword = passwordArg || (await promptQuestion('Enter new password (min 8 characters): '));
-
-    if (!newPassword || newPassword.length < 8) {
-      console.error('❌ Password must be at least 8 characters long.');
-      process.exit(1);
-    }
-
-    if (!passwordArg) {
-      const confirmPassword = await promptQuestion('Confirm new password: ');
-      if (newPassword !== confirmPassword) {
-        console.error('❌ Passwords do not match.');
-        process.exit(1);
+    let targetEmail = admin.email;
+    if (newEmailArg) {
+      targetEmail = newEmailArg.toLowerCase().trim();
+    } else if (!passwordArg) {
+      const emailInput = await promptQuestion(
+        `Enter new admin email (or press Enter to keep ${admin.email}): `
+      );
+      if (emailInput) {
+        targetEmail = emailInput.toLowerCase().trim();
       }
     }
 
-    const passwordHash = await bcrypt.hash(newPassword, 12);
-
-    const updated = await prisma.admin.update({
-      where: { id: admin.id },
-      data: {
-        passwordHash,
-        resetToken: null,
-        resetTokenExpiry: null,
-      },
-      select: { id: true, email: true, passwordHash: true },
-    });
-
-    const verified = await bcrypt.compare(newPassword, updated.passwordHash);
-    if (!verified) {
-      console.error('❌ Verification failed immediately after writing password hash.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(targetEmail)) {
+      console.error('❌ Invalid email format.');
       process.exit(1);
     }
+
+    let passwordHashUpdate: string | undefined;
+    if (passwordArg) {
+      if (passwordArg.length < 8) {
+        console.error('❌ Password must be at least 8 characters long.');
+        process.exit(1);
+      }
+      passwordHashUpdate = await bcrypt.hash(passwordArg, 12);
+    } else {
+      const newPassword = await promptQuestion(
+        'Enter new password (min 8 chars, or press Enter to keep current password): '
+      );
+      if (newPassword) {
+        if (newPassword.length < 8) {
+          console.error('❌ Password must be at least 8 characters long.');
+          process.exit(1);
+        }
+        const confirmPassword = await promptQuestion('Confirm new password: ');
+        if (newPassword !== confirmPassword) {
+          console.error('❌ Passwords do not match.');
+          process.exit(1);
+        }
+        passwordHashUpdate = await bcrypt.hash(newPassword, 12);
+      }
+    }
+
+    if (!passwordHashUpdate && targetEmail === admin.email) {
+      console.log('ℹ️  No changes requested.');
+      return;
+    }
+
+    await prisma.admin.update({
+      where: { id: admin.id },
+      data: {
+        email: targetEmail,
+        ...(passwordHashUpdate
+          ? {
+              passwordHash: passwordHashUpdate,
+              resetToken: null,
+              resetTokenExpiry: null,
+            }
+          : {}),
+      },
+    });
 
     await prisma.auditLog.create({
       data: {
         entityType: 'AUTH',
         entityId: admin.id,
-        action: 'PASSWORD_RESET_CLI',
-        details: JSON.stringify({ email: admin.email, method: 'local-cli' }),
+        action: 'ADMIN_CREDENTIALS_UPDATED_CLI',
+        details: JSON.stringify({
+          previousEmail: admin.email,
+          newEmail: targetEmail,
+          passwordUpdated: Boolean(passwordHashUpdate),
+        }),
       },
     });
 
-    console.log('✅ Administrator password updated and verified in place.');
+    console.log(`✅ Administrator updated: ${targetEmail}`);
     console.log('ℹ️  Existing admin account, permissions, and library records were preserved.');
     console.log('🔄 If the server is running under PM2, run "pm2 restart all" now.');
   } finally {
@@ -115,6 +148,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error('❌ Password recovery failed:', err);
+  console.error('❌ Update failed:', err);
   process.exit(1);
 });

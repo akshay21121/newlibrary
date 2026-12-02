@@ -53,12 +53,12 @@ export const ResetPasswordPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#F4F7FA] flex flex-col lg:flex-row overflow-x-hidden">
+    <div className="min-h-screen w-full bg-slate-50 flex flex-col lg:flex-row overflow-x-hidden">
       <AuthShowcasePanel logoUrl={profile?.logoUrl} />
 
-      <div className="w-full lg:w-[40%] flex-1 flex flex-col justify-center items-center px-4 py-8 sm:px-8 lg:px-10 bg-[#F4F7FA]">
-        <div className="w-full max-w-md bg-white rounded-2xl border border-[#D8E7F3] shadow-xl shadow-[#07365B]/10 p-6 sm:p-8">
-          <div className="flex justify-center pb-4 mb-5 border-b border-[#EEF5FA]">
+      <div className="w-full lg:w-[42%] flex-1 flex flex-col justify-center items-center px-4 py-8 sm:px-8 lg:px-12 bg-white">
+        <div className="w-full max-w-md space-y-5">
+          <div className="pb-4 border-b border-slate-100">
             <BrandLogo
               logoUrl={profile?.logoUrl}
               title={profile?.projectDisplayName || 'MASTER DESK'}
@@ -68,50 +68,52 @@ export const ResetPasswordPage: React.FC = () => {
             />
           </div>
 
-          <h1 className="text-xl font-extrabold text-[#07365B] mb-1">Set New Password</h1>
-          <p className="text-xs text-[#172B3A]/75 mb-5">
-            Create a new secure password for your administrator account.
-          </p>
+          <div>
+            <h1 className="text-xl font-extrabold text-slate-900">Set New Password</h1>
+            <p className="text-xs text-slate-500 mt-1">
+              Create a new secure password for your administrator account.
+            </p>
+          </div>
 
           {error && (
-            <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center space-x-2">
+            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center space-x-2">
               <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
               <span>{error}</span>
             </div>
           )}
 
           {success ? (
-            <div className="p-5 rounded-xl bg-[#EEF5FA] border border-[#B0CFE7] text-center space-y-2">
-              <CheckCircle2 className="w-7 h-7 mx-auto text-[#F58220]" />
-              <p className="font-extrabold text-sm text-[#07365B]">Password updated successfully!</p>
-              <p className="text-xs text-[#172B3A]/80">Redirecting to login portal...</p>
+            <div className="p-5 rounded-xl bg-blue-50 border border-blue-200 text-center space-y-2">
+              <CheckCircle2 className="w-7 h-7 mx-auto text-blue-600" />
+              <p className="font-bold text-sm text-slate-900">Password updated successfully!</p>
+              <p className="text-xs text-slate-600">Redirecting to login portal...</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {!token && (
                 <>
                   <div>
-                    <label className="block text-xs font-bold text-[#07365B] uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                       Admin Email
                     </label>
                     <div className="relative">
-                      <Mail className="w-4 h-4 text-[#0B4F7A]/70 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full bg-[#F4F7FA] border border-[#D8E7F3] rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#172B3A] focus:bg-white focus:outline-none focus:border-[#F58220]"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 transition"
                         placeholder="Enter administrator email"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#07365B] uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                       6-Digit Verification OTP
                     </label>
                     <div className="relative">
-                      <KeyRound className="w-4 h-4 text-[#0B4F7A]/70 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <KeyRound className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         required
@@ -119,7 +121,7 @@ export const ResetPasswordPage: React.FC = () => {
                         maxLength={6}
                         value={otp}
                         onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                        className="w-full bg-[#F4F7FA] border border-[#D8E7F3] rounded-xl pl-10 pr-4 py-2.5 text-sm font-mono font-bold tracking-[0.25em] text-[#07365B] focus:bg-white focus:outline-none focus:border-[#F58220]"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm font-mono font-bold tracking-[0.25em] text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 transition"
                         placeholder="000000"
                       />
                     </div>
@@ -128,24 +130,24 @@ export const ResetPasswordPage: React.FC = () => {
               )}
 
               <div>
-                <label className="block text-xs font-bold text-[#07365B] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   New Password
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#0B4F7A]/70 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type={showPwd ? 'text' : 'password'}
                     required
                     minLength={8}
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full bg-[#F4F7FA] border border-[#D8E7F3] rounded-xl pl-10 pr-11 py-2.5 text-sm text-[#172B3A] focus:bg-white focus:outline-none focus:border-[#F58220]"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-11 py-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 transition"
                     placeholder="Min 8 characters"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPwd((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#0B4F7A]/70 hover:text-[#07365B] cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
                   >
                     {showPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -153,18 +155,18 @@ export const ResetPasswordPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#07365B] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Confirm New Password
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#0B4F7A]/70 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     required
                     minLength={8}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full bg-[#F4F7FA] border border-[#D8E7F3] rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#172B3A] focus:bg-white focus:outline-none focus:border-[#F58220]"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 transition"
                     placeholder="Repeat password"
                   />
                 </div>
@@ -173,7 +175,7 @@ export const ResetPasswordPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#F58220] hover:bg-[#FF9B38] text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-[#F58220]/25 flex items-center justify-center space-x-2 transition disabled:opacity-60 cursor-pointer"
+                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 px-4 rounded-xl shadow-md shadow-blue-600/20 flex items-center justify-center space-x-2 transition disabled:opacity-60 cursor-pointer"
               >
                 {loading ? (
                   <div className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
@@ -187,8 +189,8 @@ export const ResetPasswordPage: React.FC = () => {
             </form>
           )}
 
-          <div className="mt-5 pt-4 border-t border-[#EEF5FA] text-center">
-            <Link to="/login" className="text-xs font-semibold text-[#0B4F7A] hover:text-[#F58220]">
+          <div className="pt-4 border-t border-slate-100 text-center">
+            <Link to="/login" className="text-xs font-semibold text-blue-600 hover:text-blue-700">
               Back to Login
             </Link>
           </div>

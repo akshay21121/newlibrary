@@ -46,14 +46,14 @@ export const AppLayout: React.FC = () => {
   const displaySubtitle =
     profile?.tagline && !profile.tagline.toLowerCase().includes('silent haven')
       ? profile.tagline
-      : 'SCHOOL MANAGEMENT SYSTEM';
+      : 'MANAGEMENT PORTAL';
 
   return (
-    <div className="min-h-screen bg-[#F4F7FA] text-[#172B3A] flex flex-col md:flex-row">
-      {/* Desktop Sidebar - Fixed Navy Blue */}
-      <aside className="hidden md:flex flex-col w-64 bg-[#07365B] text-white border-r border-[#0B4F7A]/60 shrink-0 select-none fixed top-0 bottom-0 left-0 h-screen z-40 shadow-xl shadow-[#07365B]/15">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col md:flex-row">
+      {/* Desktop Sidebar — Sleek Charcoal Slate with Royal Blue Active Accent */}
+      <aside className="hidden md:flex flex-col w-64 bg-slate-900 text-white border-r border-slate-800 shrink-0 select-none fixed top-0 bottom-0 left-0 h-screen z-40">
         {/* Brand Header */}
-        <div className="h-16 shrink-0 flex items-center px-4 border-b border-[#0B4F7A]/60 bg-[#052946]">
+        <div className="h-16 shrink-0 flex items-center px-4 border-b border-slate-800/90 bg-slate-950/60">
           <BrandLogo
             logoUrl={profile?.logoUrl}
             title={displayTitle}
@@ -64,7 +64,7 @@ export const AppLayout: React.FC = () => {
         </div>
 
         {/* Navigation Links */}
-        <nav className="flex-1 px-3 py-5 space-y-1.5 overflow-y-auto">
+        <nav className="flex-1 px-3 py-5 space-y-1 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -75,8 +75,8 @@ export const AppLayout: React.FC = () => {
                 className={({ isActive }) =>
                   `flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
                     isActive
-                      ? 'bg-[#F58220] text-white shadow-md shadow-[#041C32]/40 font-bold'
-                      : 'text-slate-200/85 hover:text-white hover:bg-[#0B4F7A]/70'
+                      ? 'bg-blue-600 text-white shadow-sm shadow-blue-950/50 font-semibold'
+                      : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/80'
                   }`
                 }
               >
@@ -88,34 +88,34 @@ export const AppLayout: React.FC = () => {
         </nav>
 
         {/* Admin Profile & Logout */}
-        <div className="p-4 border-t border-[#0B4F7A]/60 bg-[#052946] shrink-0">
+        <div className="p-4 border-t border-slate-800 bg-slate-950/50 shrink-0">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center space-x-3 overflow-hidden">
               {admin?.avatarUrl ? (
                 <img
                   src={getImageUrl(admin.avatarUrl)}
                   alt={admin.name}
-                  className="w-9 h-9 rounded-full object-cover border-2 border-[#F58220] shrink-0"
+                  className="w-9 h-9 rounded-full object-cover border border-blue-500/60 shrink-0"
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).style.display = 'none';
                   }}
                 />
               ) : (
-                <div className="w-9 h-9 rounded-full bg-[#0B4F7A] border border-[#FF9B38]/60 flex items-center justify-center shrink-0 text-[#FF9B38] font-bold text-sm">
+                <div className="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 text-blue-400 font-semibold text-sm">
                   {admin?.name?.charAt(0) || 'A'}
                 </div>
               )}
               <div className="truncate">
-                <p className="text-xs font-bold text-white truncate">
+                <p className="text-xs font-semibold text-slate-100 truncate">
                   {admin?.name || 'Administrator'}
                 </p>
-                <p className="text-[11px] text-slate-300 truncate">{admin?.email}</p>
+                <p className="text-[11px] text-slate-400 truncate">{admin?.email}</p>
               </div>
             </div>
             <button
               onClick={handleLogout}
               title="Logout"
-              className="p-1.5 text-slate-300 hover:text-[#FF9B38] hover:bg-[#0B4F7A] rounded-lg transition cursor-pointer"
+              className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-lg transition cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -123,8 +123,8 @@ export const AppLayout: React.FC = () => {
         </div>
       </aside>
 
-      {/* Mobile Header - Sticky */}
-      <div className="md:hidden sticky top-0 z-30 bg-[#07365B] text-white border-b border-[#0B4F7A] flex items-center justify-between px-4 h-16 shrink-0 shadow-md">
+      {/* Mobile Header */}
+      <div className="md:hidden sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 flex items-center justify-between px-4 h-16 shrink-0">
         <BrandLogo
           logoUrl={profile?.logoUrl}
           title={displayTitle}
@@ -135,7 +135,7 @@ export const AppLayout: React.FC = () => {
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle Menu"
-          className="p-2 text-slate-200 hover:text-[#FF9B38] rounded-lg hover:bg-[#0B4F7A]"
+          className="p-2 text-slate-300 hover:text-white rounded-lg hover:bg-slate-800"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -143,7 +143,7 @@ export const AppLayout: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#052946] border-b border-[#0B4F7A] px-4 py-4 space-y-1.5">
+        <div className="md:hidden bg-slate-900 border-b border-slate-800 px-4 py-4 space-y-1">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -154,7 +154,7 @@ export const AppLayout: React.FC = () => {
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-sm font-medium ${
-                    isActive ? 'bg-[#F58220] text-white font-bold' : 'text-slate-200 hover:bg-[#0B4F7A]'
+                    isActive ? 'bg-blue-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800'
                   }`
                 }
               >
@@ -163,11 +163,11 @@ export const AppLayout: React.FC = () => {
               </NavLink>
             );
           })}
-          <div className="pt-3 border-t border-[#0B4F7A] flex items-center justify-between">
-            <span className="text-xs text-slate-300 truncate">{admin?.email}</span>
+          <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
+            <span className="text-xs text-slate-400 truncate">{admin?.email}</span>
             <button
               onClick={handleLogout}
-              className="text-xs font-semibold text-[#FF9B38] flex items-center space-x-1"
+              className="text-xs font-semibold text-rose-400 flex items-center space-x-1"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Logout</span>
@@ -177,7 +177,7 @@ export const AppLayout: React.FC = () => {
       )}
 
       {/* Main Content Area */}
-      <main className="flex-1 min-h-screen md:pl-64 overflow-x-hidden w-full max-w-full bg-[#F4F7FA]">
+      <main className="flex-1 min-h-screen md:pl-64 overflow-x-hidden w-full max-w-full bg-slate-50">
         <Outlet />
       </main>
     </div>

@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --md-navy: #07365B;
-  --md-blue: #0B4F7A;
-  --md-orange: #F58220;
-  --md-orange-light: #FF9B38;
-  --md-bg: #F4F7FA;
-  --md-white: #FFFFFF;
-  --md-text: #172B3A;
+  --md-primary: #2563eb;
+  --md-primary-hover: #1d4ed8;
+  --md-indigo: #4f46e5;
+  --md-dark: #0f172a;
+  --md-bg: #f8fafc;
+  --md-card: #ffffff;
+  --md-text: #0f172a;
 }
 
 @layer base {
@@ -21,8 +21,8 @@
   }
 
   ::selection {
-    background-color: #FFD0A3 !important;
-    color: #07365B !important;
+    background-color: #dbeafe !important;
+    color: #1e3a8a !important;
   }
 
   input, textarea, select {
@@ -43,16 +43,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F4F7FA;
+  background: #f8fafc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b8c7d4;
-  border-radius: 3px;
+  background: #cbd5e1;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0B4F7A;
+  background: #94a3b8;
 }
 
 /* Print styles for receipts */

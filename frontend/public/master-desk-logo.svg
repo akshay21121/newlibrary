@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 88" fill="none">
-  <!-- Emblem Icon -->
-  <rect x="4" y="8" width="72" height="72" rx="16" fill="#07365B"/>
-  <rect x="4" y="8" width="72" height="72" rx="16" stroke="#0B4F7A" stroke-width="2"/>
-  <path d="M40 21L62 31.5L40 42L18 31.5L40 21Z" fill="#F58220"/>
-  <path d="M24 38V49.5C24 53.8 31.2 58 40 58C48.8 58 56 53.8 56 49.5V38L40 45.5L24 38Z" fill="#FFFFFF"/>
-  <path d="M59 33.5V47" stroke="#FF9B38" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="59" cy="49.5" r="2.8" fill="#F58220"/>
+  <defs>
+    <linearGradient id="mdLogoBg" x1="4" y1="8" x2="76" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="8" width="72" height="72" rx="18" fill="url(#mdLogoBg)"/>
+  <path d="M22 57V31.5C22 29.6 23.6 28 25.5 28H31.5L40 39.5L48.5 28H54.5C56.4 28 58 29.6 58 31.5V57" stroke="#FFFFFF" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="54.5" r="3.4" fill="#93C5FD"/>
 
-  <!-- Wordmark -->
-  <text x="92" y="45" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="0.8" fill="#07365B">MASTER <tspan fill="#F58220">DESK</tspan></text>
-  <rect x="92" y="53" width="44" height="3" rx="1.5" fill="#F58220"/>
-  <text x="92" y="71" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="#0B4F7A">SCHOOL MANAGEMENT SYSTEM</text>
+  <text x="92" y="45" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="29" font-weight="800" letter-spacing="0.4" fill="#0F172A">MASTER <tspan fill="#2563EB">DESK</tspan></text>
+  <text x="92" y="67" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.4" fill="#64748B">SCHOOL MANAGEMENT SYSTEM</text>
 </svg>

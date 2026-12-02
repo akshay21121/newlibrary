@@ -156,7 +156,7 @@ export const RemindersPage: React.FC = () => {
           onClick={() => setActiveTab('UNPAID')}
           className={`pb-3 px-2 border-b-2 flex items-center space-x-1.5 transition ${
             activeTab === 'UNPAID'
-              ? 'border-[#F58220] text-[#07365B]'
+              ? 'border-blue-600 text-blue-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -167,7 +167,7 @@ export const RemindersPage: React.FC = () => {
           onClick={() => setActiveTab('SETTINGS')}
           className={`pb-3 px-2 border-b-2 flex items-center space-x-1.5 transition ${
             activeTab === 'SETTINGS'
-              ? 'border-[#F58220] text-[#07365B]'
+              ? 'border-blue-600 text-blue-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -178,7 +178,7 @@ export const RemindersPage: React.FC = () => {
           onClick={() => setActiveTab('LOGS')}
           className={`pb-3 px-2 border-b-2 flex items-center space-x-1.5 transition ${
             activeTab === 'LOGS'
-              ? 'border-[#F58220] text-[#07365B]'
+              ? 'border-blue-600 text-blue-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -213,7 +213,7 @@ export const RemindersPage: React.FC = () => {
             <button
               onClick={() => setShowPreviewModal(true)}
               disabled={selectedStudentIds.length === 0}
-              className="px-4 py-2 rounded-xl bg-[#F58220] hover:bg-[#FF9B38] text-white font-semibold text-xs flex items-center space-x-1.5 shadow-sm disabled:opacity-40 transition"
+              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center space-x-1.5 shadow-sm disabled:opacity-40 transition"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Preview & Dispatch Reminders</span>
@@ -232,7 +232,7 @@ export const RemindersPage: React.FC = () => {
                         selectedStudentIds.length === unpaidList.length && unpaidList.length > 0
                       }
                       onChange={handleSelectAll}
-                      className="rounded border-slate-300 text-[#F58220] focus:ring-[#F58220]"
+                      className="rounded border-slate-300 text-blue-600 focus:ring-blue-600"
                     />
                   </th>
                   <th className="py-3.5 px-4">Student</th>
@@ -247,13 +247,13 @@ export const RemindersPage: React.FC = () => {
                 {loading ? (
                   <tr>
                     <td colSpan={7} className="text-center py-12 text-slate-400">
-                      <div className="w-6 h-6 border-2 border-[#F58220] border-t-transparent rounded-full animate-spin mx-auto" />
+                      <div className="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto" />
                     </td>
                   </tr>
                 ) : unpaidList.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="text-center py-12 text-[#F58220]">
-                      <CheckCircle2 className="w-8 h-8 mx-auto text-[#F58220] mb-2" />
+                    <td colSpan={7} className="text-center py-12 text-blue-600">
+                      <CheckCircle2 className="w-8 h-8 mx-auto text-blue-600 mb-2" />
                       All student accounts are currently paid in full!
                     </td>
                   </tr>
@@ -265,7 +265,7 @@ export const RemindersPage: React.FC = () => {
                           type="checkbox"
                           checked={selectedStudentIds.includes(item.studentId)}
                           onChange={() => handleToggleSelect(item.studentId)}
-                          className="rounded border-slate-300 text-[#F58220] focus:ring-[#F58220]"
+                          className="rounded border-slate-300 text-blue-600 focus:ring-blue-600"
                         />
                       </td>
                       <td className="py-3 px-4">
@@ -338,7 +338,7 @@ export const RemindersPage: React.FC = () => {
                   }
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#07365B]"></div>
+                <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-slate-900"></div>
               </label>
             </div>
 
@@ -351,7 +351,7 @@ export const RemindersPage: React.FC = () => {
                   onChange={(e) =>
                     setSettingsForm({ ...settingsForm, sendWhatsApp: e.target.checked })
                   }
-                  className="rounded border-slate-300 text-[#F58220]"
+                  className="rounded border-slate-300 text-blue-600"
                 />
                 <label htmlFor="sendWhatsApp" className="font-bold text-slate-700">
                   Send WhatsApp Reminders
@@ -366,7 +366,7 @@ export const RemindersPage: React.FC = () => {
                   onChange={(e) =>
                     setSettingsForm({ ...settingsForm, sendEmail: e.target.checked })
                   }
-                  className="rounded border-slate-300 text-[#F58220]"
+                  className="rounded border-slate-300 text-blue-600"
                 />
                 <label htmlFor="sendEmail" className="font-bold text-slate-700">
                   Send Email Reminders
@@ -412,7 +412,7 @@ export const RemindersPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={savingSettings}
-                className="px-5 py-2.5 rounded-xl bg-[#F58220] hover:bg-[#FF9B38] text-white font-semibold text-xs shadow-sm disabled:opacity-50"
+                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm disabled:opacity-50"
               >
                 {savingSettings ? 'Saving...' : 'Save Reminder Settings'}
               </button>
@@ -446,7 +446,7 @@ export const RemindersPage: React.FC = () => {
                   <tr key={log.id} className="hover:bg-slate-50/80 transition">
                     <td className="py-3 px-4 font-bold text-slate-800 flex items-center space-x-1.5">
                       {log.channel === 'WHATSAPP' ? (
-                        <MessageSquare className="w-3.5 h-3.5 text-[#F58220]" />
+                        <MessageSquare className="w-3.5 h-3.5 text-blue-600" />
                       ) : (
                         <Mail className="w-3.5 h-3.5 text-blue-600" />
                       )}
@@ -466,7 +466,7 @@ export const RemindersPage: React.FC = () => {
                         <span
                           className={`px-2 py-0.5 rounded-full font-bold text-[10px] ${
                             log.status === 'SENT'
-                              ? 'bg-[#EEF5FA] text-[#07365B]'
+                              ? 'bg-blue-50 text-slate-900'
                               : log.status === 'SIMULATED'
                               ? 'bg-amber-100 text-amber-800'
                               : 'bg-rose-100 text-rose-800'
@@ -533,7 +533,7 @@ export const RemindersPage: React.FC = () => {
               <button
                 onClick={handleSendReminders}
                 disabled={sending}
-                className="px-5 py-2.5 rounded-xl font-semibold bg-[#F58220] hover:bg-[#FF9B38] text-white text-xs shadow-sm disabled:opacity-50 flex items-center space-x-1.5"
+                className="px-5 py-2.5 rounded-xl font-semibold bg-blue-600 hover:bg-blue-700 text-white text-xs shadow-sm disabled:opacity-50 flex items-center space-x-1.5"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{sending ? 'Dispatching...' : 'Confirm & Send Now'}</span>

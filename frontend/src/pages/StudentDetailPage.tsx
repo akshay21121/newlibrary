@@ -104,7 +104,7 @@ export const StudentDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[70vh]">
-        <div className="w-8 h-8 border-3 border-[#F58220] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -228,7 +228,7 @@ export const StudentDetailPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 rounded-xl font-semibold bg-[#F58220] hover:bg-[#FF9B38] text-white shadow-sm"
+                className="px-4 py-2 rounded-xl font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm"
               >
                 {saving ? 'Saving...' : 'Save Changes'}
               </button>
@@ -258,7 +258,7 @@ export const StudentDetailPage: React.FC = () => {
                   <span
                     className={`px-2 py-0.5 rounded-full font-bold text-[10px] ${
                       student.status === 'ACTIVE'
-                        ? 'bg-[#EEF5FA] text-[#07365B]'
+                        ? 'bg-blue-50 text-slate-900'
                         : 'bg-slate-100 text-slate-600'
                     }`}
                   >
@@ -285,7 +285,7 @@ export const StudentDetailPage: React.FC = () => {
                   )}
                 </div>
 
-                <p className="text-xs text-[#0B4F7A] font-semibold pt-1">
+                <p className="text-xs text-blue-700 font-semibold pt-1">
                   Target Exam: {student.targetExam || 'General Studies'} • Admitted on{' '}
                   {new Date(student.admissionDate).toLocaleDateString('en-IN', {
                     day: 'numeric',
@@ -304,9 +304,9 @@ export const StudentDetailPage: React.FC = () => {
               {activeBooking ? (
                 <div className="space-y-1">
                   <div className="flex items-center space-x-2 font-black text-base text-slate-900">
-                    <Armchair className="w-5 h-5 text-[#F58220]" />
+                    <Armchair className="w-5 h-5 text-blue-600" />
                     <span>{activeBooking.seat?.seatNumber}</span>
-                    <span className="text-xs font-semibold text-[#F58220]">
+                    <span className="text-xs font-semibold text-blue-600">
                       ({activeBooking.shift?.name})
                     </span>
                   </div>
@@ -335,7 +335,7 @@ export const StudentDetailPage: React.FC = () => {
           onClick={() => setActiveTab('BOOKINGS')}
           className={`pb-3 px-2 border-b-2 flex items-center space-x-1.5 transition ${
             activeTab === 'BOOKINGS'
-              ? 'border-[#F58220] text-[#07365B]'
+              ? 'border-blue-600 text-blue-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -346,7 +346,7 @@ export const StudentDetailPage: React.FC = () => {
           onClick={() => setActiveTab('INVOICES')}
           className={`pb-3 px-2 border-b-2 flex items-center space-x-1.5 transition ${
             activeTab === 'INVOICES'
-              ? 'border-[#F58220] text-[#07365B]'
+              ? 'border-blue-600 text-blue-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -357,7 +357,7 @@ export const StudentDetailPage: React.FC = () => {
           onClick={() => setActiveTab('PAYMENTS')}
           className={`pb-3 px-2 border-b-2 flex items-center space-x-1.5 transition ${
             activeTab === 'PAYMENTS'
-              ? 'border-[#F58220] text-[#07365B]'
+              ? 'border-blue-600 text-blue-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -368,7 +368,7 @@ export const StudentDetailPage: React.FC = () => {
           onClick={() => setActiveTab('REMINDERS')}
           className={`pb-3 px-2 border-b-2 flex items-center space-x-1.5 transition ${
             activeTab === 'REMINDERS'
-              ? 'border-[#F58220] text-[#07365B]'
+              ? 'border-blue-600 text-blue-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -396,7 +396,7 @@ export const StudentDetailPage: React.FC = () => {
                 <span
                   className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] ${
                     b.status === 'ACTIVE'
-                      ? 'bg-[#EEF5FA] text-[#07365B]'
+                      ? 'bg-blue-50 text-slate-900'
                       : 'bg-slate-100 text-slate-600'
                   }`}
                 >
@@ -426,7 +426,7 @@ export const StudentDetailPage: React.FC = () => {
                   <span
                     className={`inline-block px-2.5 py-0.5 rounded-full font-bold text-[10px] ${
                       inv.status === 'PAID'
-                        ? 'bg-[#EEF5FA] text-[#07365B]'
+                        ? 'bg-blue-50 text-slate-900'
                         : 'bg-rose-100 text-rose-800'
                     }`}
                   >
@@ -454,12 +454,12 @@ export const StudentDetailPage: React.FC = () => {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-extrabold text-[#F58220] text-sm">
+                  <p className="font-extrabold text-blue-600 text-sm">
                     +₹{pay.amount.toLocaleString('en-IN')}
                   </p>
                   <span
                     className={`text-[10px] font-semibold ${
-                      pay.status === 'SUCCESS' ? 'text-[#0B4F7A]' : 'text-rose-700'
+                      pay.status === 'SUCCESS' ? 'text-blue-700' : 'text-rose-700'
                     }`}
                   >
                     {pay.status}

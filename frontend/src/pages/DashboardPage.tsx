@@ -134,7 +134,7 @@ export const DashboardPage: React.FC = () => {
       case 'EVENING':
         return <Moon className="w-5 h-5 text-indigo-400" />;
       default:
-        return <Clock className="w-5 h-5 text-[#F58220]" />;
+        return <Clock className="w-5 h-5 text-blue-600" />;
     }
   };
 
@@ -162,7 +162,7 @@ export const DashboardPage: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[70vh]">
-        <div className="w-8 h-8 border-3 border-[#F58220] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -179,14 +179,14 @@ export const DashboardPage: React.FC = () => {
           <button
             onClick={handleRefresh}
             disabled={refreshing}
-            className="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-[#F58220] hover:border-[#B0CFE7] shadow-sm transition disabled:opacity-50"
+            className="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-blue-600 hover:border-blue-200 shadow-sm transition disabled:opacity-50"
             title="Refresh statistics"
           >
             <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
           </button>
           <Link
             to="/students?action=new"
-            className="px-3.5 py-2 rounded-xl bg-[#F58220] hover:bg-[#FF9B38] text-white font-semibold text-xs flex items-center space-x-1.5 shadow-sm shadow-[#F58220]/25 transition"
+            className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center space-x-1.5 shadow-sm shadow-blue-600/20 transition"
           >
             <PlusCircle className="w-4 h-4" />
             <span>New Admission</span>
@@ -221,7 +221,7 @@ export const DashboardPage: React.FC = () => {
                   e.stopPropagation();
                   navigate('/students?status=ACTIVE');
                 }}
-                className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#EEF5FA] text-[#0B4F7A] font-medium hover:bg-[#EEF5FA] transition cursor-pointer"
+                className="inline-flex items-center px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium hover:bg-blue-50 transition cursor-pointer"
                 title="Filter active students"
               >
                 {metrics?.students?.active || 0} Active
@@ -244,24 +244,24 @@ export const DashboardPage: React.FC = () => {
         {/* Total Seats */}
         <div
           onClick={() => navigate('/floors')}
-          className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-[#0B4F7A] cursor-pointer transition group"
+          className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 cursor-pointer transition group"
           title="Click to open Floor Plan & Seats"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider group-hover:text-[#F58220] transition">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider group-hover:text-blue-600 transition">
               Total Seats
             </span>
-            <div className="w-9 h-9 rounded-xl bg-[#EEF5FA] text-[#F58220] flex items-center justify-center group-hover:scale-105 transition">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-105 transition">
               <Armchair className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3">
-            <p className="text-3xl font-extrabold text-slate-900 group-hover:text-[#07365B] transition">
+            <p className="text-3xl font-extrabold text-slate-900 group-hover:text-blue-700 transition">
               {metrics?.seats?.total || 0}
             </p>
             <div className="flex items-center justify-between mt-2 text-xs text-slate-500">
               <span>3 Shifts per seat</span>
-              <span className="text-[#F58220] font-medium group-hover:underline inline-flex items-center">
+              <span className="text-blue-600 font-medium group-hover:underline inline-flex items-center">
                 Visual Plan &rarr;
               </span>
             </div>
@@ -271,23 +271,23 @@ export const DashboardPage: React.FC = () => {
         {/* Today's Collections */}
         <div
           onClick={() => openDrillDown('TODAY_COLLECTIONS')}
-          className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-[#F58220] cursor-pointer transition group"
+          className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-400 cursor-pointer transition group"
           title="Click to view today's collections drill-down"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider group-hover:text-[#F58220] transition">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider group-hover:text-blue-600 transition">
               Today's Collections
             </span>
-            <div className="w-9 h-9 rounded-xl bg-[#EEF5FA] text-[#F58220] flex items-center justify-center group-hover:scale-105 transition">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-105 transition">
               <IndianRupee className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3">
-            <p className="text-3xl font-extrabold text-[#F58220] group-hover:underline">
+            <p className="text-3xl font-extrabold text-blue-600 group-hover:underline">
               ₹{(metrics?.financials?.todayCollections || 0).toLocaleString('en-IN')}
             </p>
             <div className="mt-2 text-xs text-slate-500 flex items-center justify-between">
-              <span className="font-semibold text-[#0B4F7A]">
+              <span className="font-semibold text-blue-700">
                 {metrics?.financials?.todayPaymentsCount || 0} transactions &rarr;
               </span>
               <span className="text-slate-400">
@@ -334,7 +334,7 @@ export const DashboardPage: React.FC = () => {
           </div>
           <Link
             to="/floors"
-            className="text-xs font-semibold text-[#F58220] hover:text-[#07365B] inline-flex items-center space-x-1"
+            className="text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center space-x-1"
           >
             <span>Open Interactive Floor Plan</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -360,7 +360,7 @@ export const DashboardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openDrillDown('SHIFT_BOOKED', shift)}
-                  className="text-sm font-extrabold text-slate-900 hover:text-[#F58220] cursor-pointer"
+                  className="text-sm font-extrabold text-slate-900 hover:text-blue-600 cursor-pointer"
                   title="Click to view shift students"
                 >
                   {shift.occupancyRate}%
@@ -374,7 +374,7 @@ export const DashboardPage: React.FC = () => {
                 title="Click to view occupancy"
               >
                 <div
-                  className="bg-[#F58220] h-2.5 rounded-full transition-all duration-500"
+                  className="bg-blue-600 h-2.5 rounded-full transition-all duration-500"
                   style={{ width: `${shift.occupancyRate}%` }}
                 />
               </div>
@@ -384,19 +384,19 @@ export const DashboardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openDrillDown('SHIFT_BOOKED', shift)}
-                  className="flex items-center space-x-1.5 text-[#0B4F7A] font-semibold px-2 py-1 rounded-lg hover:bg-[#EEF5FA] transition cursor-pointer"
+                  className="flex items-center space-x-1.5 text-blue-700 font-semibold px-2 py-1 rounded-lg hover:bg-blue-50 transition cursor-pointer"
                   title={`Click to view all ${shift.bookedSeats} booked students in ${shift.shiftName}`}
                 >
-                  <span className="w-2 h-2 rounded-full bg-[#07365B]" />
+                  <span className="w-2 h-2 rounded-full bg-blue-600" />
                   <span className="hover:underline">{shift.bookedSeats} Booked</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => openDrillDown('SHIFT_AVAILABLE', shift)}
-                  className="flex items-center space-x-1.5 text-[#F58220] font-semibold px-2 py-1 rounded-lg hover:bg-[#FFF6ED] transition cursor-pointer"
+                  className="flex items-center space-x-1.5 text-slate-600 font-semibold px-2 py-1 rounded-lg hover:bg-slate-100 transition cursor-pointer"
                   title={`Click to view all ${shift.availableSeats} available seats in ${shift.shiftName}`}
                 >
-                  <span className="w-2 h-2 rounded-full bg-[#F58220]" />
+                  <span className="w-2 h-2 rounded-full bg-slate-400" />
                   <span className="hover:underline">{shift.availableSeats} Available</span>
                 </button>
               </div>
@@ -413,7 +413,7 @@ export const DashboardPage: React.FC = () => {
             <div>
               <h2
                 onClick={() => openDrillDown('EXPIRATIONS')}
-                className="text-base font-bold text-slate-900 cursor-pointer hover:text-[#F58220] transition"
+                className="text-base font-bold text-slate-900 cursor-pointer hover:text-blue-600 transition"
                 title="Click to open full expirations drill-down"
               >
                 Upcoming Expirations
@@ -432,7 +432,7 @@ export const DashboardPage: React.FC = () => {
           <div className="flex-1 overflow-y-auto max-h-[360px] divide-y divide-slate-100">
             {expirations.length === 0 ? (
               <div className="text-center py-12 text-slate-400 text-xs">
-                <CheckCircle2 className="w-8 h-8 mx-auto text-[#F58220]/50 mb-2" />
+                <CheckCircle2 className="w-8 h-8 mx-auto text-blue-600/50 mb-2" />
                 No memberships expiring in the next 15 days.
               </div>
             ) : (
@@ -448,7 +448,7 @@ export const DashboardPage: React.FC = () => {
                     title="Click to view detailed expiration drill-down"
                   >
                     <div>
-                      <p className="font-bold text-slate-900 hover:text-[#F58220] transition">
+                      <p className="font-bold text-slate-900 hover:text-blue-600 transition">
                         {item.student.fullName}
                       </p>
                       <p className="text-slate-500 text-[11px] mt-0.5">
@@ -489,14 +489,14 @@ export const DashboardPage: React.FC = () => {
             <div className="flex items-center space-x-2 text-xs">
               <button
                 onClick={() => openDrillDown('RECENT_ADMISSIONS')}
-                className="font-semibold text-slate-600 hover:text-[#F58220] hover:underline"
+                className="font-semibold text-slate-600 hover:text-blue-600 hover:underline"
               >
                 Admissions
               </button>
               <span className="text-slate-300">|</span>
               <button
                 onClick={() => openDrillDown('RECENT_COLLECTIONS')}
-                className="font-semibold text-[#F58220] hover:underline"
+                className="font-semibold text-blue-600 hover:underline"
               >
                 View All Collections &rarr;
               </button>
@@ -515,7 +515,7 @@ export const DashboardPage: React.FC = () => {
                   title="Click to view full collections ledger"
                 >
                   <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#EEF5FA] text-[#F58220] flex items-center justify-center font-bold">
+                    <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
                       ₹
                     </div>
                     <div>
@@ -526,7 +526,7 @@ export const DashboardPage: React.FC = () => {
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="font-extrabold text-[#F58220]">
+                    <span className="font-extrabold text-blue-600">
                       +₹{p.amount.toLocaleString('en-IN')}
                     </span>
                     <p className="text-[10px] text-slate-400">
@@ -570,7 +570,7 @@ export const DashboardPage: React.FC = () => {
                       {drilldownType === 'RECENT_ADMISSIONS' && 'Complete Student Admissions'}
                       {drilldownType === 'RECENT_COLLECTIONS' && 'Complete Payment Collections Ledger'}
                     </h2>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#EEF5FA] text-[#07365B]">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-50 text-slate-900">
                       Live Drill-Down
                     </span>
                   </div>
@@ -622,7 +622,7 @@ export const DashboardPage: React.FC = () => {
                 <div className="flex items-center space-x-6">
                   <div>
                     <span className="text-slate-400 uppercase text-[10px] font-bold block">Shift Occupancy</span>
-                    <span className="text-lg font-black text-[#F58220]">
+                    <span className="text-lg font-black text-blue-600">
                       {drilldownData?.totalBooked || 0} Booked Seats
                     </span>
                   </div>
@@ -662,7 +662,7 @@ export const DashboardPage: React.FC = () => {
                 <div className="flex items-center space-x-6">
                   <div>
                     <span className="text-slate-400 uppercase text-[10px] font-bold block">Today's Total Revenue</span>
-                    <span className="text-lg font-black text-[#F58220]">
+                    <span className="text-lg font-black text-blue-600">
                       ₹{(drilldownData?.totalAmount || 0).toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -705,7 +705,7 @@ export const DashboardPage: React.FC = () => {
                 <div className="flex items-center space-x-6">
                   <div>
                     <span className="text-slate-400 uppercase text-[10px] font-bold block">Total Recorded Collections</span>
-                    <span className="text-lg font-black text-[#F58220]">
+                    <span className="text-lg font-black text-blue-600">
                       ₹{(drilldownData?.totalAmount || 0).toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -729,7 +729,7 @@ export const DashboardPage: React.FC = () => {
                     setDrilldownPage(1);
                   }}
                   placeholder="Filter records..."
-                  className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-3 py-1.5 text-xs focus:outline-none focus:border-[#F58220] font-medium"
+                  className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-3 py-1.5 text-xs focus:outline-none focus:border-blue-600 font-medium"
                 />
               </div>
             </div>
@@ -738,7 +738,7 @@ export const DashboardPage: React.FC = () => {
             <div className="flex-1 overflow-y-auto p-6">
               {drilldownLoading ? (
                 <div className="flex items-center justify-center py-20">
-                  <div className="w-8 h-8 border-3 border-[#F58220] border-t-transparent rounded-full animate-spin" />
+                  <div className="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin" />
                 </div>
               ) : filteredRecords.length === 0 ? (
                 <div className="text-center py-16 text-slate-400 text-xs">
@@ -851,7 +851,7 @@ export const DashboardPage: React.FC = () => {
                             <td className="py-3 px-3 font-mono font-bold text-slate-800">#{r.seatNumber}</td>
                             <td className="py-3 px-3 text-slate-700">{r.planName}</td>
                             <td className="py-3 px-3 text-right font-mono text-slate-600">₹{r.totalFee}</td>
-                            <td className="py-3 px-3 text-right font-mono text-[#F58220] font-semibold">₹{r.paidAmount}</td>
+                            <td className="py-3 px-3 text-right font-mono text-blue-600 font-semibold">₹{r.paidAmount}</td>
                             <td className="py-3 px-3 text-right font-mono text-rose-600 font-black">₹{r.pendingAmount}</td>
                             <td className="py-3 px-3 font-mono text-slate-600">{r.invoiceNumber}</td>
                             <td className="py-3 px-3 text-slate-600">
@@ -899,7 +899,7 @@ export const DashboardPage: React.FC = () => {
                               <span
                                 className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                   r.paymentStatus === 'PAID'
-                                    ? 'bg-[#EEF5FA] text-[#07365B]'
+                                    ? 'bg-blue-50 text-slate-900'
                                     : r.paymentStatus === 'PARTIALLY_PAID'
                                     ? 'bg-amber-100 text-amber-800'
                                     : 'bg-rose-100 text-rose-800'
@@ -930,7 +930,7 @@ export const DashboardPage: React.FC = () => {
                             <td className="py-3 px-3 text-right">
                               <Link
                                 to="/students?action=new"
-                                className="px-2.5 py-1 rounded-lg bg-[#EEF5FA] text-[#0B4F7A] font-bold hover:bg-[#EEF5FA] text-[11px] transition inline-block"
+                                className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold hover:bg-blue-50 text-[11px] transition inline-block"
                               >
                                 Assign Seat &rarr;
                               </Link>
@@ -946,7 +946,7 @@ export const DashboardPage: React.FC = () => {
                               <span className="text-[10px] text-slate-400">{r.phone}</span>
                             </td>
                             <td className="py-3 px-3 font-mono text-slate-600">{r.admissionNumber}</td>
-                            <td className="py-3 px-3 font-mono font-black text-[#F58220] text-sm">
+                            <td className="py-3 px-3 font-mono font-black text-blue-600 text-sm">
                               ₹{r.amount.toLocaleString('en-IN')}
                             </td>
                             <td className="py-3 px-3">
@@ -993,7 +993,7 @@ export const DashboardPage: React.FC = () => {
                               <span
                                 className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                   r.paymentStatus === 'PAID'
-                                    ? 'bg-[#EEF5FA] text-[#07365B]'
+                                    ? 'bg-blue-50 text-slate-900'
                                     : 'bg-rose-100 text-rose-800'
                                 }`}
                               >
@@ -1003,7 +1003,7 @@ export const DashboardPage: React.FC = () => {
                             <td className="py-3 px-3 text-right">
                               <Link
                                 to={`/students/${r.studentId}`}
-                                className="px-2.5 py-1 rounded-lg bg-[#EEF5FA] text-[#0B4F7A] font-bold hover:bg-[#EEF5FA] text-[11px] transition inline-block"
+                                className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold hover:bg-blue-50 text-[11px] transition inline-block"
                               >
                                 Renew &rarr;
                               </Link>
@@ -1028,7 +1028,7 @@ export const DashboardPage: React.FC = () => {
                               })}
                             </td>
                             <td className="py-3 px-3">
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EEF5FA] text-[#07365B]">
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-slate-900">
                                 {r.status}
                               </span>
                             </td>
@@ -1043,7 +1043,7 @@ export const DashboardPage: React.FC = () => {
                               <span className="text-[10px] text-slate-400">{r.phone}</span>
                             </td>
                             <td className="py-3 px-3 font-mono text-slate-600">{r.admissionNumber}</td>
-                            <td className="py-3 px-3 font-mono font-black text-[#F58220]">
+                            <td className="py-3 px-3 font-mono font-black text-blue-600">
                               ₹{r.amount.toLocaleString('en-IN')}
                             </td>
                             <td className="py-3 px-3">
