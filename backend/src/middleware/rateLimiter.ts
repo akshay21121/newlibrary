@@ -10,6 +10,16 @@ export const authLimiter = rateLimit({
   },
 });
 
+export const passwordRecoveryLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 10, // Stricter limit for OTP requests, OTP verification, and password resets
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    error: 'Too many password recovery attempts from this IP, please wait 15 minutes before retrying',
+  },
+});
+
 export const apiLimiter = rateLimit({
   windowMs: 1 * 60 * 1000, // 1 minute
   max: 300, // Limit each IP to 300 requests per minute
@@ -19,4 +29,3 @@ export const apiLimiter = rateLimit({
     error: 'Too many requests, please slow down',
   },
 });
-

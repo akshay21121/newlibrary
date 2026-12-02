@@ -98,5 +98,23 @@ describe('Library Management System API Integration Tests', () => {
     expect(res.body.stats.fullDayOccupiedSeats).toBeGreaterThanOrEqual(1); // Seat A-03 seeded
     expect(res.body.stats.totalOccupiedShiftSlots).toBeGreaterThanOrEqual(3);
   });
+
+  it('POST /api/auth/forgot-password should refuse simulation when SMTP is not configured', async () => {
+    const res = await request(app).post('/api/auth/forgot-password').send({
+      email: 'admin@apexlibrary.com',
+    });
+    expect(res.status).toBe(503);
+    expect(res.body.code).toBe('SMTP_NOT_CONFIGURED');
+    expect(Array.isArray(res.body.missingConfig)).toBe(true);
+  });
+
+  it('POST /api/auth/verify-otp should reject invalid or missing OTP', async () => {
+    const res = await request(app).post('/api/auth/verify-otp').send({
+      email: 'admin@apexlibrary.com',
+      otp: '123456',
+    });
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBeDefined();
+  });
 });
 

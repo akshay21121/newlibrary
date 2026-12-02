@@ -25,10 +25,41 @@ const forgotPasswordSchema = z.object({
   email: z.string().email(),
 });
 
-const resetPasswordSchema = z.object({
-  token: z.string().min(10),
-  newPassword: z.string().min(6),
+const verifyOtpSchema = z.object({
+  email: z.string().email(),
+  otp: z.string().trim().regex(/^\d{6}$/, 'Verification OTP must be a 6-digit code'),
 });
+
+const resetPasswordSchema = z.object({
+  token: z.string().min(10).optional(),
+  email: z.string().email().optional(),
+  otp: z.string().trim().regex(/^\d{6}$/).optional(),
+  newPassword: z.string().min(8, 'Password must be at least 8 characters'),
+}).refine((val) => Boolean(val.token) || (Boolean(val.email) && Boolean(val.otp)), {
+  message: 'Either a valid reset token or email + 6-digit OTP is required',
+});
+
+function hashResetSecret(secret: string): string {
+  return crypto.createHash('sha256').update(secret).digest('hex');
+}
+
+function safeHashEqual(storedHex: string | null | undefined, candidatePlain: string): boolean {
+  if (!storedHex) return false;
+  const candidateHex = hashResetSecret(candidatePlain);
+  const a = Buffer.from(storedHex, 'utf8');
+  const b = Buffer.from(candidateHex, 'utf8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+function getMissingSmtpConfig(): string[] {
+  const missing: string[] = [];
+  if (ENV.SIMULATION_MODE) missing.push('SIMULATION_MODE (must be false)');
+  if (!ENV.SMTP_HOST?.trim()) missing.push('SMTP_HOST');
+  if (!ENV.SMTP_USER?.trim()) missing.push('SMTP_USER');
+  if (!ENV.SMTP_PASS?.trim()) missing.push('SMTP_PASS');
+  return missing;
+}
 
 export async function getAuthStatus(req: Request, res: Response): Promise<void> {
   const adminCount = await prisma.admin.count();
@@ -151,64 +182,164 @@ export async function getMe(req: AuthenticatedRequest, res: Response): Promise<v
 
 export async function forgotPassword(req: Request, res: Response): Promise<void> {
   const { email } = forgotPasswordSchema.parse(req.body);
-  const admin = await prisma.admin.findUnique({
-    where: { email: email.toLowerCase().trim() },
-  });
+  const missingSmtp = getMissingSmtpConfig();
 
-  // Always return success response for security
-  if (!admin) {
-    res.json({ message: 'If an account exists with that email, a password reset link has been dispatched.' });
+  // Do NOT simulate a successful password reset if real email delivery is not configured
+  if (missingSmtp.length > 0) {
+    console.warn(`⚠️ Password reset requested, but SMTP email delivery is incomplete. Missing: ${missingSmtp.join(', ')}`);
+    res.status(503).json({
+      error: 'Email delivery (SMTP) is not configured on this server. Password reset codes cannot be emailed right now.',
+      code: 'SMTP_NOT_CONFIGURED',
+      missingConfig: missingSmtp,
+      recoveryHint: 'Configure SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and set SIMULATION_MODE=false in backend/.env, or run "npm run admin:reset-password" on the server terminal.',
+    });
     return;
   }
 
-  const resetToken = crypto.randomBytes(32).toString('hex');
-  const resetTokenExpiry = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+  const normalizedEmail = email.toLowerCase().trim();
+  const admin = await prisma.admin.findUnique({
+    where: { email: normalizedEmail },
+  });
+
+  // Always return generic response when account does not exist so email enumeration is prevented
+  if (!admin) {
+    res.json({
+      message: 'If an administrator account exists for that email address, a 6-digit verification code has been sent.',
+    });
+    return;
+  }
+
+  const otp = crypto.randomInt(100000, 1000000).toString();
+  const resetTokenHash = hashResetSecret(otp);
+  const resetTokenExpiry = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes, single-use
 
   await prisma.admin.update({
     where: { id: admin.id },
-    data: { resetToken, resetTokenExpiry },
+    data: { resetToken: resetTokenHash, resetTokenExpiry },
   });
 
-  const resetLink = `${ENV.FRONTEND_URL}/reset-password?token=${resetToken}`;
+  const resetPageLink = `${ENV.FRONTEND_URL}/reset-password?email=${encodeURIComponent(admin.email)}`;
 
   const emailContent = `
-    <h2>Password Reset Request</h2>
-    <p>Hello ${admin.name},</p>
-    <p>A password reset was requested for your Library Management Admin account.</p>
-    <p><a href="${resetLink}" style="display:inline-block;padding:10px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:6px;">Reset Password</a></p>
-    <p>Or paste this link into your browser: <br/><code>${resetLink}</code></p>
-    <p>This link is valid for 1 hour. If you did not make this request, please ignore this email.</p>
+    <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;border:1px solid #d8e7f3;border-radius:12px;overflow:hidden;">
+      <div style="background:#07365B;color:#ffffff;padding:20px 24px;">
+        <h2 style="margin:0;font-size:20px;">MASTER <span style="color:#F58220;">DESK</span></h2>
+        <p style="margin:4px 0 0;font-size:11px;letter-spacing:1.5px;color:#FF9B38;">SCHOOL MANAGEMENT SYSTEM</p>
+      </div>
+      <div style="padding:24px;color:#172B3A;background:#ffffff;">
+        <h3 style="margin-top:0;color:#07365B;">Administrator Password Reset</h3>
+        <p>Hello ${admin.name},</p>
+        <p>Use the single-use verification code below to reset your administrator password:</p>
+        <div style="margin:20px 0;padding:16px;background:#F4F7FA;border:2px dashed #0B4F7A;border-radius:10px;text-align:center;">
+          <span style="font-size:28px;font-weight:800;letter-spacing:6px;color:#07365B;font-family:monospace;">${otp}</span>
+        </div>
+        <p style="font-size:13px;color:#475569;">This OTP expires in <strong>15 minutes</strong> and can only be used once.</p>
+        <p style="margin-top:18px;">
+          <a href="${resetPageLink}" style="display:inline-block;padding:10px 20px;background:#F58220;color:#ffffff;font-weight:bold;text-decoration:none;border-radius:8px;">Open Password Reset</a>
+        </p>
+        <p style="font-size:12px;color:#64748b;margin-top:20px;">If you did not request a password reset, you can safely ignore this email.</p>
+      </div>
+    </div>
   `;
 
-  await sendEmail({
+  const emailResult = await sendEmail({
     to: admin.email,
-    subject: 'Password Reset Request - Library Management System',
+    subject: 'Password Reset Verification Code - MASTER DESK',
     html: emailContent,
+    text: `Your MASTER DESK password reset OTP is ${otp}. It expires in 15 minutes.`,
   });
 
-  await logAuditEvent('AUTH', 'FORGOT_PASSWORD_REQUESTED', admin.id, { email: admin.email }, req);
+  if (!emailResult.success || emailResult.simulated) {
+    // Clear un-delivered OTP so nothing orphaned remains
+    await prisma.admin.update({
+      where: { id: admin.id },
+      data: { resetToken: null, resetTokenExpiry: null },
+    });
+
+    res.status(502).json({
+      error: emailResult.error || 'Failed to deliver password reset email via SMTP. Check your SMTP credentials and server logs.',
+      code: 'SMTP_DELIVERY_FAILED',
+    });
+    return;
+  }
+
+  await logAuditEvent('AUTH', 'FORGOT_PASSWORD_OTP_SENT', admin.id, { email: admin.email }, req);
 
   res.json({
-    message: 'If an account exists with that email, a password reset link has been dispatched.',
-    // In simulation mode, provide the token to simplify testing
-    ...(ENV.SIMULATION_MODE ? { simulationResetLink: resetLink, resetToken } : {}),
+    message: 'If an administrator account exists for that email address, a 6-digit verification code has been sent.',
+  });
+}
+
+export async function verifyResetOtp(req: Request, res: Response): Promise<void> {
+  const { email, otp } = verifyOtpSchema.parse(req.body);
+  const normalizedEmail = email.toLowerCase().trim();
+
+  const admin = await prisma.admin.findUnique({
+    where: { email: normalizedEmail },
+  });
+
+  if (
+    !admin ||
+    !admin.resetToken ||
+    !admin.resetTokenExpiry ||
+    admin.resetTokenExpiry <= new Date() ||
+    !safeHashEqual(admin.resetToken, otp)
+  ) {
+    res.status(400).json({ error: 'Invalid or expired verification OTP.' });
+    return;
+  }
+
+  // Exchange the OTP immediately for a single-use short-lived reset token so OTP cannot be reused
+  const resetSessionToken = crypto.randomBytes(32).toString('hex');
+  const resetSessionExpiry = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
+
+  await prisma.admin.update({
+    where: { id: admin.id },
+    data: {
+      resetToken: hashResetSecret(resetSessionToken),
+      resetTokenExpiry: resetSessionExpiry,
+    },
+  });
+
+  await logAuditEvent('AUTH', 'FORGOT_PASSWORD_OTP_VERIFIED', admin.id, { email: admin.email }, req);
+
+  res.json({
+    verified: true,
+    resetToken: resetSessionToken,
+    message: 'Verification code accepted. Please choose your new password.',
   });
 }
 
 export async function resetPassword(req: Request, res: Response): Promise<void> {
-  const { token, newPassword } = resetPasswordSchema.parse(req.body);
+  const { token, email, otp, newPassword } = resetPasswordSchema.parse(req.body);
 
-  const admin = await prisma.admin.findFirst({
-    where: {
-      resetToken: token,
-      resetTokenExpiry: {
-        gt: new Date(),
+  let admin = null;
+  const now = new Date();
+
+  if (token) {
+    const tokenHash = hashResetSecret(token);
+    admin = await prisma.admin.findFirst({
+      where: {
+        OR: [{ resetToken: tokenHash }, { resetToken: token }],
+        resetTokenExpiry: { gt: now },
       },
-    },
-  });
+    });
+  } else if (email && otp) {
+    const candidate = await prisma.admin.findUnique({
+      where: { email: email.toLowerCase().trim() },
+    });
+    if (
+      candidate &&
+      candidate.resetTokenExpiry &&
+      candidate.resetTokenExpiry > now &&
+      safeHashEqual(candidate.resetToken, otp)
+    ) {
+      admin = candidate;
+    }
+  }
 
   if (!admin) {
-    res.status(400).json({ error: 'Invalid or expired password reset token' });
+    res.status(400).json({ error: 'Invalid or expired password reset verification.' });
     return;
   }
 
@@ -225,7 +356,7 @@ export async function resetPassword(req: Request, res: Response): Promise<void> 
 
   await logAuditEvent('AUTH', 'PASSWORD_RESET_SUCCESS', admin.id, { email: admin.email }, req);
 
-  res.json({ message: 'Password has been reset successfully. You may now log in.' });
+  res.json({ message: 'Password has been reset successfully. You may now sign in with your new password.' });
 }
 
 export async function logout(req: AuthenticatedRequest, res: Response): Promise<void> {

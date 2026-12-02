@@ -31,8 +31,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const res = await api.get('/settings/profile');
       if (res.data?.profile) {
         setProfile(res.data.profile);
-        const title = res.data.profile.projectDisplayName || res.data.profile.name;
-        if (title) document.title = title;
+        const rawTitle = res.data.profile.projectDisplayName || res.data.profile.name;
+        const cleanTitle =
+          !rawTitle || rawTitle.toLowerCase().includes('apex')
+            ? 'MASTER DESK — School Management System'
+            : rawTitle;
+        document.title = cleanTitle;
       }
     } catch (err) {
       // Ignored if unauthenticated

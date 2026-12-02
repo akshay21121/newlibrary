@@ -82,7 +82,7 @@ export const ReportsPage: React.FC = () => {
                   : 'students'
               )
             }
-            className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 text-slate-700 hover:text-emerald-700 font-semibold text-xs flex items-center space-x-1.5 shadow-xs transition"
+            className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#0B4F7A] text-slate-700 hover:text-[#07365B] font-semibold text-xs flex items-center space-x-1.5 shadow-xs transition"
           >
             <Download className="w-4 h-4" />
             <span>Export CSV</span>
@@ -104,7 +104,7 @@ export const ReportsPage: React.FC = () => {
             onClick={() => setActiveReport(tab.key as any)}
             className={`px-3.5 py-2 rounded-xl transition ${
               activeReport === tab.key
-                ? 'bg-emerald-600 text-white shadow-xs font-bold'
+                ? 'bg-[#07365B] text-white shadow-xs font-bold'
                 : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
             }`}
           >
@@ -116,7 +116,7 @@ export const ReportsPage: React.FC = () => {
       {/* REPORT CONTENT */}
       {loading ? (
         <div className="flex items-center justify-center min-h-[400px]">
-          <div className="w-8 h-8 border-3 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-3 border-[#F58220] border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
         <div className="space-y-6">
@@ -148,7 +148,7 @@ export const ReportsPage: React.FC = () => {
                         <td className="py-3 px-4 font-semibold text-slate-700">
                           ₹{(d.byMethod?.CASH || 0).toLocaleString('en-IN')}
                         </td>
-                        <td className="py-3 px-4 font-semibold text-emerald-600">
+                        <td className="py-3 px-4 font-semibold text-[#F58220]">
                           ₹{(d.byMethod?.UPI || 0).toLocaleString('en-IN')}
                         </td>
                         <td className="py-3 px-4 font-black text-slate-900 text-right text-sm">
@@ -175,7 +175,7 @@ export const ReportsPage: React.FC = () => {
                     </div>
                     <div className="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
                       <div
-                        className="bg-emerald-500 h-3 rounded-full transition-all"
+                        className="bg-[#F58220] h-3 rounded-full transition-all"
                         style={{ width: `${Math.min(100, (m.totalAmount / 50000) * 100)}%` }}
                       />
                     </div>
@@ -203,7 +203,7 @@ export const ReportsPage: React.FC = () => {
                     </h3>
                     <p className="text-xs text-slate-500 mt-1">{pm.count} total transactions</p>
                   </div>
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xl">
+                  <div className="w-12 h-12 rounded-2xl bg-[#EEF5FA] text-[#F58220] flex items-center justify-center font-bold text-xl">
                     ₹
                   </div>
                 </div>
@@ -270,20 +270,20 @@ export const ReportsPage: React.FC = () => {
                       <h3 className="font-extrabold text-sm text-slate-900">{sh.shiftName}</h3>
                       <p className="text-xs text-slate-400">{sh.timing}</p>
                     </div>
-                    <span className="text-lg font-black text-emerald-600">
+                    <span className="text-lg font-black text-[#F58220]">
                       {sh.occupancyPercentage}%
                     </span>
                   </div>
 
                   <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
                     <div
-                      className="bg-emerald-500 h-2.5 rounded-full"
+                      className="bg-[#F58220] h-2.5 rounded-full"
                       style={{ width: `${sh.occupancyPercentage}%` }}
                     />
                   </div>
 
                   <div className="flex justify-between text-xs pt-2 border-t border-slate-100 font-semibold">
-                    <span className="text-emerald-600">{sh.bookedSeats} Booked</span>
+                    <span className="text-[#F58220]">{sh.bookedSeats} Booked</span>
                     <span className="text-rose-600">{sh.availableSeats} Available</span>
                   </div>
                 </div>

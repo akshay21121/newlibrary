@@ -2,15 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --md-navy: #07365B;
+  --md-blue: #0B4F7A;
+  --md-orange: #F58220;
+  --md-orange-light: #FF9B38;
+  --md-bg: #F4F7FA;
+  --md-white: #FFFFFF;
+  --md-text: #172B3A;
+}
+
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 font-sans;
+    background-color: var(--md-bg);
+    color: var(--md-text);
+    @apply font-sans antialiased;
     -webkit-tap-highlight-color: transparent;
   }
 
   ::selection {
-    background-color: #a7f3d0 !important;
-    color: #064e3b !important;
+    background-color: #FFD0A3 !important;
+    color: #07365B !important;
   }
 
   input, textarea, select {
@@ -31,16 +43,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #F4F7FA;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #b8c7d4;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #0B4F7A;
 }
 
 /* Print styles for receipts */
@@ -69,4 +81,3 @@
     display: none !important;
   }
 }
-

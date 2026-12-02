@@ -1,6 +1,6 @@
-# Apex Study Library — Single-Library Management System
+# MASTER DESK — School & Study Center Management System
 
-A completely new, independent, production-grade **Single-Library, Single-Admin Management System** built from scratch.
+A completely independent, production-grade **Management System** designed under the **MASTER DESK** brand.
 
 ---
 
@@ -119,12 +119,13 @@ cd ../frontend
 npm install
 ```
 
-### 4.3 Default Administrator Credentials
-The database seed script sets up the single administrator account:
-- **Email**: `admin@apexlibrary.com`
-- **Password**: `Admin@123456`
+### 4.3 Administrator Account & Password Recovery
+*(If starting from a fresh database with no admin, the app automatically redirects to the initial setup wizard at `/setup`.)*
 
-*(If starting from a fresh database with no admin, the app automatically redirects to the initial setup wizard at `/setup`)*
+If you forget the administrator password and SMTP email delivery is not configured, reset it directly on the server without altering existing data:
+```bash
+npm run admin:reset-password
+```
 
 ---
 
