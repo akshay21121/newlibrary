@@ -1,6 +1,15 @@
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import dotenv from 'dotenv';
+import path from 'path';
 import readline from 'readline';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const envPath = path.resolve(__dirname, '../.env');
+
+dotenv.config({ path: envPath });
 
 const prisma = new PrismaClient();
 
@@ -27,15 +36,29 @@ function promptQuestion(question: string): Promise<string> {
 
 async function main() {
   try {
+    const dbUrl = process.env.DATABASE_URL || 'file:./dev.db';
+    console.log(`📁 Database URL: ${dbUrl}`);
+
     const emailArg = parseArg('--email');
     const passwordArg = parseArg('--password');
 
+    const admins = await prisma.admin.findMany({
+      orderBy: { createdAt: 'asc' },
+      select: { id: true, name: true, email: true },
+    });
+
+    if (admins.length === 0) {
+      console.error('❌ No existing administrator account found in database.');
+      process.exit(1);
+    }
+
     const admin = emailArg
-      ? await prisma.admin.findUnique({ where: { email: emailArg.toLowerCase().trim() } })
-      : await prisma.admin.findFirst({ orderBy: { createdAt: 'asc' } });
+      ? admins.find((a) => a.email.toLowerCase() === emailArg.toLowerCase().trim())
+      : admins[0];
 
     if (!admin) {
-      console.error('❌ No existing administrator account found in database.');
+      console.error(`❌ Administrator not found for email: ${emailArg}`);
+      console.error(`   Available admin account(s): ${admins.map((a) => a.email).join(', ')}`);
       process.exit(1);
     }
 
@@ -58,14 +81,21 @@ async function main() {
 
     const passwordHash = await bcrypt.hash(newPassword, 12);
 
-    await prisma.admin.update({
+    const updated = await prisma.admin.update({
       where: { id: admin.id },
       data: {
         passwordHash,
         resetToken: null,
         resetTokenExpiry: null,
       },
+      select: { id: true, email: true, passwordHash: true },
     });
+
+    const verified = await bcrypt.compare(newPassword, updated.passwordHash);
+    if (!verified) {
+      console.error('❌ Verification failed immediately after writing password hash.');
+      process.exit(1);
+    }
 
     await prisma.auditLog.create({
       data: {
@@ -76,8 +106,9 @@ async function main() {
       },
     });
 
-    console.log('✅ Administrator password updated securely in place.');
+    console.log('✅ Administrator password updated and verified in place.');
     console.log('ℹ️  Existing admin account, permissions, and library records were preserved.');
+    console.log('🔄 If the server is running under PM2, run "pm2 restart all" now.');
   } finally {
     await prisma.$disconnect();
   }

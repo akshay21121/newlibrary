@@ -30,9 +30,18 @@ export const LoginPage: React.FC = () => {
       login(res.data.token, res.data.admin);
       navigate('/');
     } catch (err: any) {
-      setError(
-        err.response?.data?.error || 'Invalid credentials. Please verify your email and password.'
-      );
+      const apiError = err.response?.data?.error;
+      if (apiError) {
+        setError(apiError);
+      } else if (!err.response) {
+        setError('Unable to connect to the server. Please verify the backend service is running.');
+      } else if (err.response.status >= 500) {
+        setError(
+          `Server error (${err.response.status}). The backend API may be offline or restarting — please check PM2 status/logs.`
+        );
+      } else {
+        setError(`Login failed (${err.response.status}). Please verify your credentials and try again.`);
+      }
     } finally {
       setLoading(false);
     }
